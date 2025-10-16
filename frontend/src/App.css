@@ -1,0 +1,225 @@
+/* ---------- Global Styles ---------- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f0f2f5;
+    color: #333;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* ---------- Container ---------- */
+.input-image-container {
+    width: 95%;          
+    margin: 30px auto;
+    padding: 25px 20px;
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 6px 30px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s;
+}
+
+.input-image-container:hover {
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+}
+
+/* ---------- Heading ---------- */
+.input-image-container h2 {
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 30px;
+    font-weight: 600;
+    color: #222;
+}
+
+/* ---------- Upload & URL Controls ---------- */
+.input-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px; /* ✅ space between input and button */
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+    width: 100%;
+}
+
+.input-controls input[type="text"],
+.input-controls input[type="file"] {
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+.input-controls input[type="text"] {
+    flex: 1 1 200px; 
+    min-width: 150px; 
+    max-width: 400px;
+}
+
+.input-controls input[type="text"]:focus {
+    outline: none;
+    border-color: #4CAF50;
+    box-shadow: 0 0 8px rgba(76, 175, 80, 0.4);
+}
+
+/* ---------- Button ---------- */
+.input-controls button {
+    width: 160px; /* consistent width */
+    padding: 12px 0;
+    border: none;
+    border-radius: 8px;
+    background-color: #4CAF50;
+    color: #fff;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 15px;
+    transition: all 0.3s;
+    margin-left: 20px;
+}
+
+.input-controls button:hover {
+    background-color: #45a049;
+    transform: translateY(-2px);
+}
+
+/* ---------- Image Preview ---------- */
+.image-preview {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+
+.image-preview img {
+    width: 100%;
+    max-width: 500px; 
+    height: auto;
+    border-radius: 15px;
+    box-shadow: 0 0 25px rgba(0,0,0,0.15);
+    transition: transform 0.3s;
+}
+
+.image-preview img:hover {
+    transform: scale(1.03);
+}
+
+/* ---------- Loading Text ---------- */
+.loading-text {
+    text-align: center;
+    font-size: 16px;
+    color: #555;
+}
+
+/* ---------- Prediction Card ---------- */
+.prediction-card {
+    background: #fff;
+    margin-bottom: 25px;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.prediction-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+}
+
+/* ---------- Related Images ---------- */
+.related-images {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.related-images img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 12px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+}
+
+.related-images img:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+}
+
+.no-related {
+    color: #888;
+    font-style: italic;
+    text-align: center;
+}
+
+/* ---------- Responsive Media Queries ---------- */
+@media (max-width: 768px) {
+    .input-image-container {
+        margin: 20px auto;
+        padding: 20px; /* equal padding on all sides */
+    }
+
+    .input-image-container h2 {
+        font-size: 1.8rem;
+    }
+
+    .input-controls {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .input-controls input[type="text"] {
+        max-width: 90%;
+    }
+
+    .input-controls button {
+        width: 160px;
+        margin-top: 20px;
+        margin-left: 0;
+    }
+
+    .related-images img {
+        width: 90px;
+        height: 90px;
+    }
+
+    .image-preview img {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 470px) {
+    .input-image-container {
+        margin: 15px auto;  /* centers the container */
+        padding: 18px;      /* uniform padding on all sides */
+    }
+
+    .input-image-container h2 {
+        font-size: 1.5rem;
+    }
+
+    .related-images img {
+        width: 70px;
+        height: 70px;
+    }
+
+    .input-controls input[type="text"] {
+        width: 90%;
+    }
+
+    .input-controls button {
+        width: 140px;
+        margin-left: 0;
+        margin-top: 15px;
+    }
+}
